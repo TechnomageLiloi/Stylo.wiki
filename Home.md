@@ -10,6 +10,12 @@ Stylo is one of the dynamic parsers (base Markdown) with possibility of client p
 
 |Input|Output|Description|
 |---|---|---|
+|[[Test.Test(33)]]|\<div>\<script>Test.Test(33);\</script>\</div>|Run function (without ID).|
+|[[test:Test.Test(33)]]|\<div id="test">\<script>Test.Test(33);\</script>\</div>|Run function (with ID).|
+|[[[test-test-test]]]|\<div id="test-test-test">|Open DIV block|
+|[[[/]]]|\</div>|Close DIV block|
+|// Test|[empty line]|Comment|
+|---|\<hr/>|Line|
 |\!\[Test](test.jpg)|\<img src='test.jpg' alt='Test' />|Add image|
 |\[Test](test.jpg)|\<a href='test'>Test<\/a>|Add outer anchor|
 |\[Test](test.jpg)|\<a href='test'>Test<\/a>|Add outer anchor|
@@ -23,3 +29,5 @@ Stylo is one of the dynamic parsers (base Markdown) with possibility of client p
 |\*\*test\*\*|\<b>test\</b>|Bold text|
 |\%\%test\%\%|\<s>test\</s>|Strike out text|
 |^^test^^|\<u>test\</u>|Underline text|
+|-[ ] test|\<input type='checkbox' readonly> test|Unchecked text|
+|-[x] test|\<input type='checkbox' checked='checked' readonly> test|Checked text|
