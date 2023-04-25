@@ -32,7 +32,7 @@ Stylo is one of the dynamic parsers (base Markdown) with possibility of client p
 |-[ ] test|\<input type='checkbox' readonly> test|Unchecked text|
 |-[x] test|\<input type='checkbox' checked='checked' readonly> test|Checked text|
 
-## Triggering
+### Triggering
 
 Click at inner anchors' handler:
 
