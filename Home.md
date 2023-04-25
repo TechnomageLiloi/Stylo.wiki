@@ -19,7 +19,7 @@ Stylo is one of the dynamic parsers (base Markdown) with possibility of client p
 |\!\[Test](test.jpg)|\<img src='test.jpg' alt='Test' />|Add image|
 |\[Test](test.jpg)|\<a href='test'>Test<\/a>|Add outer anchor|
 |\[Test](test.jpg)|\<a href='test'>Test<\/a>|Add outer anchor|
-|\[Test]{test}|\<a class='button-trigger' href='javascript:void(0)' data-key='test'>Test<\/a>|Add inner anchor for programming (see. client trigger)|
+|\[Test]{test}|\<a class='button-trigger' href='javascript:void(0)' data-key='test'>Test<\/a>|Add inner anchor for programming (see. [Triggering](#Triggering))|
 |##### test|\<h5>test\</h5>|Add header (5)|
 |#### test|\<h4>test\</h4>|Add header (4)|
 |### test|\<h3>test\</h3>|Add header (3)|
@@ -31,3 +31,15 @@ Stylo is one of the dynamic parsers (base Markdown) with possibility of client p
 |^^test^^|\<u>test\</u>|Underline text|
 |-[ ] test|\<input type='checkbox' readonly> test|Unchecked text|
 |-[x] test|\<input type='checkbox' checked='checked' readonly> test|Checked text|
+
+## Triggering
+
+Click at inner anchors' handler:
+
+<pre>
+Stylo.Trigger.add(function (data, a) {
+    $('.stylo-block').hide();
+    $('#' + data).show();
+});
+Stylo.Trigger.initialize();
+</pre>
